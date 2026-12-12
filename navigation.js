@@ -18,6 +18,7 @@ document.addEventListener('DOMContentLoaded', function () {
         { name: 'Shipping', url: 'shipping.html' },
         { name: 'Mailboxes', url: 'mailboxes.html' },
         { name: 'Copy & Print', url: 'print.html' },
+        { name: 'Order Prints', url: 'estimate.html' },
         { name: 'Legal', url: 'legal.html' },
         { name: 'AI Tools', url: 'ai-tools.html' },
         { name: 'Branding', url: 'branding.html' },

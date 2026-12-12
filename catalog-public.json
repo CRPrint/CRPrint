@@ -1,0 +1,168 @@
+{
+  "fees": {
+    "simple": 45,
+    "medium": 65,
+    "hourly": 85,
+    "reformat": 25
+  },
+  "shipSpeeds": [
+    { "id": "standard", "en": "Standard shipping (USA)", "es": "Envío estándar (EE. UU.)" },
+    { "id": "3-day", "en": "3-day shipping (USA)", "es": "Envío en 3 días (EE. UU.)" },
+    { "id": "2-day", "en": "2-day shipping (USA)", "es": "Envío en 2 días (EE. UU.)" },
+    { "id": "next-5pm", "en": "Next day by 5pm (USA)", "es": "Día siguiente antes de las 5 p.m. (EE. UU.)" },
+    { "id": "next-noon", "en": "Next day by noon (USA)", "es": "Día siguiente antes del mediodía (EE. UU.)" }
+  ],
+  "options": {
+    "coating": [
+      { "id": "matte", "en": "Matte", "es": "Mate" },
+      { "id": "uv", "en": "UV coating", "es": "Barniz UV" }
+    ],
+    "cardSides": [
+      { "id": "4/0", "en": "Front only", "es": "Solo frente" },
+      { "id": "4/4", "en": "Both sides", "es": "Ambos lados" }
+    ],
+    "signSides": [
+      { "id": "single", "en": "Single sided", "es": "Una cara" },
+      { "id": "double", "en": "Double sided", "es": "Dos caras" }
+    ],
+    "outdoorFinish": [
+      { "id": "none", "en": "No hem or finish", "es": "Sin dobladillo" },
+      { "id": "hems-4", "en": "Hems, all 4 sides", "es": "Dobladillos en los 4 lados" },
+      { "id": "hems-tb", "en": "Hems, top and bottom", "es": "Dobladillos arriba y abajo" },
+      { "id": "pole-pockets", "en": "Pole pockets", "es": "Bolsas para tubo" },
+      { "id": "velcro", "en": "Velcro", "es": "Velcro" },
+      { "id": "sewn-rope", "en": "Sewn rope", "es": "Cuerda cosida" }
+    ],
+    "outdoorGrommets": [
+      { "id": "none", "en": "No grommets", "es": "Sin ojales" },
+      { "id": "every-1ft", "en": "Grommets about every 1 ft", "es": "Ojales cada 1 pie aproximadamente" }
+    ],
+    "signGrommets": [
+      { "id": "none", "en": "No grommets", "es": "Sin ojales" },
+      { "id": "all-4", "en": "Grommets, all 4 corners", "es": "Ojales en las 4 esquinas" },
+      { "id": "top", "en": "Grommets, top only", "es": "Ojales solo arriba" }
+    ],
+    "clingType": [
+      { "id": "white", "en": "White cling", "es": "Vinilo blanco" },
+      { "id": "clear", "en": "Clear cling", "es": "Vinilo transparente" },
+      { "id": "clear-white-ink", "en": "Clear with white ink", "es": "Transparente con tinta blanca" }
+    ]
+  },
+  "products": [
+    {
+      "id": "business-cards",
+      "en": "Business cards",
+      "es": "Tarjetas de presentación",
+      "blurb": { "en": "14pt card stock, 2 × 3.5 in.", "es": "Cartulina 14 pt, 2 × 3.5 pulg." },
+      "qty": [100, 250, 500, 1000, 2500, 5000, 10000],
+      "defaultQty": 500,
+      "sizes": [{ "id": "2x3.5", "en": "2 × 3.5 in", "es": "2 × 3.5 pulg." }],
+      "defaultSize": "2x3.5",
+      "allowCustom": true,
+      "customUnit": "in",
+      "fields": ["coating", "cardSides"]
+    },
+    {
+      "id": "banners-outdoor-scrim",
+      "en": "Outdoor banners",
+      "es": "Lonas para exterior",
+      "blurb": { "en": "Outdoor scrim banner.", "es": "Lona para exterior." },
+      "qty": [1, 5, 10, 25, 50, 100],
+      "defaultQty": 10,
+      "sizes": [
+        { "id": "2x4", "en": "2 × 4 ft", "es": "2 × 4 pies" },
+        { "id": "3x6", "en": "3 × 6 ft", "es": "3 × 6 pies" },
+        { "id": "4x8", "en": "4 × 8 ft", "es": "4 × 8 pies" }
+      ],
+      "defaultSize": "3x6",
+      "allowCustom": true,
+      "customUnit": "ft",
+      "fields": ["outdoorFinish", "outdoorGrommets", "rush"]
+    },
+    {
+      "id": "banners-indoor",
+      "en": "Indoor banners",
+      "es": "Lonas para interior",
+      "blurb": { "en": "Indoor banner.", "es": "Lona para interior." },
+      "qty": [1, 5, 10, 25, 50, 100],
+      "defaultQty": 10,
+      "sizes": [
+        { "id": "2x4", "en": "2 × 4 ft", "es": "2 × 4 pies" },
+        { "id": "3x6", "en": "3 × 6 ft", "es": "3 × 6 pies" },
+        { "id": "4x8", "en": "4 × 8 ft", "es": "4 × 8 pies" }
+      ],
+      "defaultSize": "3x6",
+      "allowCustom": true,
+      "customUnit": "ft",
+      "fields": []
+    },
+    {
+      "id": "signs-corrugated",
+      "en": "Corrugated signs",
+      "es": "Rótulos de cartón corrugado",
+      "blurb": { "en": "Corrugated plastic sign.", "es": "Rótulo de plástico corrugado." },
+      "qty": [1, 5, 10, 25, 50, 100],
+      "defaultQty": 10,
+      "sizes": [
+        { "id": "12x18", "en": "12 × 18 in", "es": "12 × 18 pulg." },
+        { "id": "18x24", "en": "18 × 24 in", "es": "18 × 24 pulg." },
+        { "id": "24x36", "en": "24 × 36 in", "es": "24 × 36 pulg." }
+      ],
+      "defaultSize": "18x24",
+      "allowCustom": true,
+      "customUnit": "in",
+      "fields": ["signSides", "signGrommets", "hStakes"]
+    },
+    {
+      "id": "signs-foam-core",
+      "en": "Foam core signs",
+      "es": "Rótulos de foam",
+      "blurb": { "en": "Foam core sign.", "es": "Rótulo de foam." },
+      "qty": [1, 5, 10, 25, 50, 100],
+      "defaultQty": 10,
+      "sizes": [
+        { "id": "12x18", "en": "12 × 18 in", "es": "12 × 18 pulg." },
+        { "id": "18x24", "en": "18 × 24 in", "es": "18 × 24 pulg." },
+        { "id": "24x36", "en": "24 × 36 in", "es": "24 × 36 pulg." }
+      ],
+      "defaultSize": "18x24",
+      "allowCustom": true,
+      "customUnit": "in",
+      "fields": ["signSides", "rush"]
+    },
+    {
+      "id": "signs-pvc",
+      "en": "PVC signs",
+      "es": "Rótulos de PVC",
+      "blurb": { "en": "PVC sign.", "es": "Rótulo de PVC." },
+      "qty": [1, 5, 10, 25, 50, 100],
+      "defaultQty": 10,
+      "sizes": [
+        { "id": "12x18", "en": "12 × 18 in", "es": "12 × 18 pulg." },
+        { "id": "18x24", "en": "18 × 24 in", "es": "18 × 24 pulg." },
+        { "id": "24x36", "en": "24 × 36 in", "es": "24 × 36 pulg." }
+      ],
+      "defaultSize": "18x24",
+      "allowCustom": true,
+      "customUnit": "in",
+      "fields": ["signSides", "signGrommets"]
+    },
+    {
+      "id": "window-decals",
+      "en": "Window decals",
+      "es": "Calcomanías para ventana",
+      "blurb": { "en": "Window cling decal.", "es": "Calcomanía adherible para ventana." },
+      "qty": [1, 5, 10, 25, 50, 100],
+      "defaultQty": 10,
+      "sizes": [
+        { "id": "12x12", "en": "12 × 12 in", "es": "12 × 12 pulg." },
+        { "id": "12x18", "en": "12 × 18 in", "es": "12 × 18 pulg." },
+        { "id": "24x36", "en": "24 × 36 in", "es": "24 × 36 pulg." }
+      ],
+      "defaultSize": "12x18",
+      "allowCustom": true,
+      "customUnit": "in",
+      "fields": ["clingType"]
+    }
+  ]
+}

@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Copy & Print Command Center | CopyRight Systems</title>
+    <script src="config.js"></script>
     <script src="navigation.js"></script>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="style.css">
@@ -703,6 +704,8 @@
             Start Your Order
         </h2>
         <p style="text-align: center; font-size: 0.9rem; color: #64748b; margin-top: 0.5rem; font-weight: 500;">
+            Business cards, banners, signs, and window decals:
+            <a href="estimate.html" style="color: #0066FF; text-decoration: underline; font-weight: 700;">Get a price and pay online</a>.
             High-volume or complex project? <a href="#"
                 onclick="document.getElementById('quote-form-section').scrollIntoView({ behavior: 'smooth', block: 'start' }); return false;"
                 style="color: #0066FF; text-decoration: underline; font-weight: 700;">Request a Custom Quote
@@ -1947,10 +1950,17 @@
             alert('Add Another Job functionality - would open a new configuration panel');
         }
 
+        function stripePayLink() {
+            const link = window.COPYRIGHT_CONFIG && window.COPYRIGHT_CONFIG.STRIPE_PAY_LINK;
+            if (!link) {
+                alert('Online payment is not available right now. Email orders@copyrightsb.com.');
+                return;
+            }
+            window.location.assign(link);
+        }
+
         function handleCheckout() {
-            const grandTotal = parseFloat(document.querySelector('.total-amount').innerText.replace('$', ''));
-            const payLink = "https://pymntlink.com/payment-link?token=MThmZDhmNmNlOGI3ZThhMmY2MjJkMGI0ZjczOTczOTE6NTliNzMxOGVlMTQyYjA3MDEwY2NhOTQxMTQ4MTdkZjAwZjM1NmU5ZWEyNWU1YTdmYmM4NmYwZTk1NGZlZDcyMGRiNWJkNGQzYjMyZmIxZWI1MjYwYzhhZTliNjU4ZDdkZmU3NTNmYjc4YTYzNTczNDY1ZGRkYjU4Yjg2MDRjNGNmZjYyY2EzNzQ3ZWNjYmUzZTYwYzY3Y2YyZmQxMDBjN2E2YmFiZWFiOTg4OTkyN2MwY2U0ZmYxYzNiNzI4NDg2ZGExMmE4MDQwMzFiMzVkZDMzYjc4ZGEyNzFhNGFjODMxNWIwOWJkY2IxZWIwYWJlNTdjMDNiOTc3YzJlNGEwMjQxYTdhYWI5ZGJlZTQyOTJmMWU0YjZkNjFjMjY5ZTFhZTc2M2ZmZWQ4YWQ2ZWZhNzM4NDliYWQ1OGZkMTJhZDMwNWQ4ZWQ3ZjUzMTc1YTcxYmRlMTc2ZDRkMGU0MWViYjBiYWJhZmY5YjFhMzA0NjBmZDU3NTkxMWFlOTBhNzg3";
-            window.location.href = payLink + "&amount=" + grandTotal.toFixed(2);
+            stripePayLink();
         }
 
         function checkout() {
@@ -1979,11 +1989,6 @@
                 const bcc = encodeURIComponent(`copyrightprintingsb@gmail.com`);
                 window.location.href = `mailto:orders@copyrightsb.com?subject=${subject}&body=${body}&bcc=${bcc}`;
             } else {
-                // PayAnywhere Final Integration Logic
-                const totalDisplay = document.getElementById('total-price').textContent.replace('$', '');
-                const finalAmount = parseFloat(totalDisplay).toFixed(2);
-
-                // Update UI Feedback
                 const mainCta = document.getElementById('main-cta');
                 if (mainCta) {
                     mainCta.innerHTML = 'Redirecting to Secure Payment...';
@@ -1992,11 +1997,8 @@
                     mainCta.disabled = true;
                 }
 
-                // Redirect to PayAnywhere Token URL
-                const tokenUrl = 'https://pymntlink.com/payment-link?token=MThmZDhmNmNlOGI3ZThhMmY2MjJkMGI0ZjczOTczOTE6NTliNzMxOGVlMTQyYjA3MDEwY2NhOTQxMTQ4MTdkZjAwZjM1NmU5ZWEyNWU1YTdmYmM4NmYwZTk1NGZlZDcyMGRiNWJkNGQzYjMyZmIxZWI1MjYwYzhhZTliNjU4ZDdkZmU3NTNmYjc4YTYzNTczNDY1ZGRkYjU4Yjg2MDRjNGNmZjYyY2EzNzQ3ZWNjYmUzZTYwYzY3Y2YyZmQxMDBjN2E2YmFiZWFiOTg4OTkyN2MwY2U0ZmYxYzNiNzI4NDg2ZGExMmE4MDQwMzFiMzVkZDMzYjc4ZGEyNzFhNGFjODMxNWIwOWJkY2IxZWIwYWJlNTdjMDNiOTc3YzJlNGEwMjQxYTdhYWI5ZGJlZTQyOTJmMWU0YjZkNjFjMjY5ZTFhZTc2M2ZmZWQ4YWQ2ZWZhNzM4NDliYWQ1OGZkMTJhZDMwNWQ4ZWQ3ZjUzMTc1YTcxYmRlMTc2ZDRkMGU0MWViYjBiYWJhZmY5YjFhMzA0NjBmZDU3NTkxMWFlOTBhNzg3';
-
                 setTimeout(() => {
-                    window.location.href = `${tokenUrl}&amount=${finalAmount}`;
+                    stripePayLink();
                 }, 800);
             }
         }

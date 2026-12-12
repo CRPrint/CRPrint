@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order received | CopyRight Printing</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="navigation.js"></script>
+    <style>
+        .note {
+            max-width: 720px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: #fff;
+            border: 1px solid #E5E7EB;
+            border-radius: 16px;
+        }
+
+        .note a {
+            color: #0066FF;
+            font-weight: 800;
+        }
+    </style>
+</head>
+
+<body>
+    <section class="hero"
+        style="position: relative; height: 220px; display: flex; align-items: center; background: url('./assets/copyright_staff_hero.png') center/cover no-repeat; color: #fff;">
+        <div style="position: absolute; inset: 0; background: rgba(0, 0, 0, 0.35);"></div>
+        <div style="position: relative; z-index: 2; width: 100%; text-align: center;">
+            <h1 style="color: white; font-family: 'Segoe UI', Arial, sans-serif; text-transform: uppercase;">Order received</h1>
+        </div>
+    </section>
+    <nav style="background: white; border-bottom: 1px solid #eee; padding: 0 40px; height: 60px; display: flex; align-items: center;">
+        <div class="nav-container" style="width: 100%;">
+            <div class="nav-links"></div>
+        </div>
+    </nav>
+    <main class="note">
+        <p>Thank you. If your bank approved the payment, Stripe will email a receipt.</p>
+        <p id="ref-line"></p>
+        <p>CopyRight Printing reviews paid orders before anything is printed. Pickup is at 5708 Hollister Avenue, Goleta, under the red awning. Questions: <a href="mailto:orders@copyrightsb.com">orders@copyrightsb.com</a>.</p>
+        <p><a href="estimate.html">Back to ordering</a></p>
+    </main>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const ref = params.get('ref');
+        if (ref) document.getElementById('ref-line').textContent = 'Your reference is ' + ref + '.';
+    </script>
+</body>
+
+</html>
