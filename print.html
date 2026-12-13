@@ -433,6 +433,175 @@
             }
         }
 
+        #payConfirmOverlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 1000000;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 0.75rem;
+            overflow: auto;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+        }
+
+        #payConfirmOverlay.open {
+            display: flex;
+        }
+
+        .pay-confirm-panel {
+            width: 100%;
+            max-width: 420px;
+            margin: auto;
+            overflow: auto;
+            background: #fff;
+            color: #1F2937;
+            border: 1px solid #E5E7EB;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            padding: 1.5rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
+            font-family: 'Segoe UI', Arial, sans-serif;
+            text-align: center;
+        }
+
+        .pay-confirm-panel h2 {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #64748B;
+        }
+
+        .mailing-cert {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.65rem;
+            margin: 0.35rem 0 0.15rem;
+            padding: 0.7rem;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 0.8rem;
+            font-weight: 600;
+            line-height: 1.35;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .mailing-cert input {
+            width: 1.25rem;
+            height: 1.25rem;
+            margin-top: 0.1rem;
+            flex-shrink: 0;
+            accent-color: #0066FF;
+        }
+
+        #tax-label,
+        #pretax-label {
+            min-width: 0;
+            text-align: left;
+        }
+
+        .pay-confirm-lines {
+            margin: 0.85rem 0 0.35rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            text-align: left;
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        .pay-confirm-lines div {
+            display: flex;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .pay-confirm-lines div span:first-child {
+            min-width: 0;
+            text-align: left;
+            overflow-wrap: anywhere;
+        }
+
+        .pay-confirm-mailing,
+        .pay-confirm-total-label {
+            margin: 0.35rem 0 0;
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: #64748B;
+        }
+
+        .pay-confirm-amount {
+            margin: 0.35rem 0 0.85rem;
+            font-size: clamp(2.75rem, 12vw, 4rem);
+            font-weight: 900;
+            line-height: 1;
+            letter-spacing: -0.03em;
+            color: #121212;
+        }
+
+        .pay-confirm-note,
+        .pay-confirm-empty {
+            margin: 0 0 1.1rem;
+            font-size: 1rem;
+            line-height: 1.5;
+            font-weight: 600;
+            color: #1F2937;
+        }
+
+        .pay-confirm-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .pay-confirm-actions button {
+            width: 100%;
+            min-height: 48px;
+            padding: 0.85rem 1rem;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .pay-confirm-actions button[hidden],
+        .pay-confirm-panel [hidden] {
+            display: none !important;
+        }
+
+        #payConfirmCopy {
+            background: #fff;
+            color: #0066FF;
+            border: 2px solid #0066FF;
+        }
+
+        #payConfirmContinue {
+            background: #0066FF;
+            color: #fff;
+            border: none;
+            box-shadow: 0 6px 20px rgba(0, 102, 255, 0.4);
+        }
+
+        #payConfirmCancel {
+            background: transparent;
+            color: #475569;
+            border: 1px solid #E5E7EB;
+        }
+
+        .pay-confirm-status {
+            min-height: 1.25rem;
+            margin: 0.65rem 0 0;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #10B981;
+        }
+
         /* STATUS GLOW ANIMATION */
         @keyframes emerald-glow {
             0% {
@@ -975,11 +1144,22 @@
                     <span>4% Courtesy Fee:</span>
                     <span id="fee-price">$0.00</span>
                 </div>
+                <div style="display: flex; justify-content: space-between; gap: 0.75rem; font-size: 0.85rem; color: #E2E8F0;">
+                    <span id="pretax-label">Subtotal</span>
+                    <span id="pretax-price">$0.00</span>
+                </div>
+                <label class="mailing-cert">
+                    <input type="checkbox" id="mailing-cert" onchange="calculateTotal()">
+                    <span id="mailing-cert-label">Is this a mailing? (postcards, envelopes, letters being mailed)</span>
+                </label>
+                <div style="display: flex; justify-content: space-between; gap: 0.75rem; font-size: 0.85rem; color: #94A3B8;">
+                    <span id="tax-label">Sales tax (8.75%)</span>
+                    <span id="tax-price" style="flex-shrink: 0;">$0.00</span>
+                </div>
                 <div
                     style="display: flex; flex-direction: column; align-items: flex-end; border-top: 1px solid #334155; padding-top: 1rem; margin-top: 0.5rem;">
-                    <span
-                        style="font-size: 0.65rem; font-weight: 800; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 0.2rem;">Grand
-                        Total</span>
+                    <span id="total-label"
+                        style="font-size: 0.65rem; font-weight: 800; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 0.2rem;">Total</span>
                     <span id="total-price" class="total-amount"
                         style="font-size: 1.85rem; font-weight: 400; color: #FFFFFF; line-height: 1;">$0.00</span>
                 </div>
@@ -1360,18 +1540,22 @@
         document.getElementById('persistent-quote-form').addEventListener('submit', function (e) {
             e.preventDefault();
 
+            const mailingBox = document.getElementById('mailing-cert');
             const formData = {
                 description: document.getElementById('quote-project').value,
                 quantity: document.getElementById('quote-qty').value,
                 material: document.getElementById('quote-mat').value,
                 deadline: document.getElementById('quote-deadline').value,
-                recurringBusiness: document.getElementById('quote-recurring').checked
+                recurringBusiness: document.getElementById('quote-recurring').checked,
+                mailing: !!(mailingBox && mailingBox.checked)
             };
 
             console.log('Quote Request:', formData);
 
+            const mailingNote = PAY_CONFIRM_COPY[payLang()][formData.mailing ? 'mailingYes' : 'mailingNo'];
             // Show success message
             alert('Thank you! Your custom quote request has been submitted. We\'ll respond within 24 hours with a detailed proposal.' +
+                '\n\n' + mailingNote +
                 (formData.recurringBusiness ? '\n\nWe\'ve flagged this as a potential recurring business opportunity and will prioritize your quote.' : ''));
 
             // Reset form
@@ -1422,6 +1606,7 @@
         let pickupTime = null;
         let isRushOrder = false;
         let currentPagesPerOriginal = 1;
+        let copyDeskQuote = { preTaxCents: 0, taxCents: 0, totalCents: 0, mailing: false };
 
         // RATE TABLE
         const rates = {
@@ -1712,17 +1897,39 @@
                 isMinApplied = true;
             }
 
-            // Calculate 4% Courtesy Fee
-            const courtesyFee = subtotal * 0.04;
-            const grandTotal = subtotal + courtesyFee;
+            // The 4% line is a courtesy fee, not sales tax. California tax is added once on this pre-tax subtotal.
+            const jobCents = Math.round(subtotal * 100);
+            const feeCents = Math.round(subtotal * 0.04 * 100);
+            const preTaxCents = jobCents + feeCents;
+            const mailing = !!(document.getElementById('mailing-cert') && document.getElementById('mailing-cert').checked);
+            const taxCents = mailing ? 0 : Math.round(preTaxCents * 875 / 10000);
+            const totalCents = preTaxCents + taxCents;
+            copyDeskQuote = { preTaxCents, taxCents, totalCents, mailing };
+            const money = (cents) => '$' + (cents / 100).toFixed(2);
+            const copy = PAY_CONFIRM_COPY[payLang()];
 
             const subtotalDisplay = document.getElementById('subtotal-price');
             const feeDisplay = document.getElementById('fee-price');
+            const preTaxLabel = document.getElementById('pretax-label');
+            const preTaxDisplay = document.getElementById('pretax-price');
+            const taxLabel = document.getElementById('tax-label');
+            const taxDisplay = document.getElementById('tax-price');
+            const totalLabel = document.getElementById('total-label');
             const totalDisplay = document.getElementById('total-price');
+            const mailingLabel = document.getElementById('mailing-cert-label');
 
-            if (subtotalDisplay) subtotalDisplay.textContent = `$${subtotal.toFixed(2)}`;
-            if (feeDisplay) feeDisplay.textContent = `$${courtesyFee.toFixed(2)}`;
-            if (totalDisplay) totalDisplay.textContent = `$${grandTotal.toFixed(2)}`;
+            if (subtotalDisplay) subtotalDisplay.textContent = money(jobCents);
+            if (feeDisplay) feeDisplay.textContent = money(feeCents);
+            if (preTaxLabel) preTaxLabel.textContent = copy.subtotal;
+            if (preTaxDisplay) preTaxDisplay.textContent = money(preTaxCents);
+            if (taxLabel) taxLabel.textContent = mailing ? copy.mailingTax : copy.tax;
+            if (taxDisplay) taxDisplay.textContent = money(taxCents);
+            if (totalLabel) totalLabel.textContent = copy.total;
+            if (totalDisplay) totalDisplay.textContent = money(totalCents);
+            if (mailingLabel) mailingLabel.textContent = copy.mailingAsk;
+
+            const payOverlay = document.getElementById('payConfirmOverlay');
+            if (payOverlay && payOverlay.classList.contains('open')) fillPayConfirm();
 
             // Proactive Notification Logic
             let minCaption = document.getElementById('min-order-caption');
@@ -1950,14 +2157,181 @@
             alert('Add Another Job functionality - would open a new configuration panel');
         }
 
+        const PAY_CONFIRM_COPY = {
+            en: {
+                title: 'Your total',
+                subtotal: 'Subtotal',
+                tax: 'Sales tax (8.75%)',
+                total: 'Total',
+                mailingAsk: 'Is this a mailing? (postcards, envelopes, letters being mailed)',
+                mailingTax: 'Mailing: not taxable',
+                mailingYes: 'Mailing: Yes',
+                mailingNo: 'Mailing: No',
+                note: 'On the next page, type this exact amount to confirm your purchase.',
+                copy: 'Copy amount',
+                copied: 'Copied',
+                continue: 'Continue to secure payment',
+                cancel: 'Cancel',
+                empty: 'Add items to your order before paying.',
+                unavailable: 'Online payment is not available right now. Email orders@copyrightsb.com.'
+            },
+            es: {
+                title: 'Su total',
+                subtotal: 'Subtotal',
+                tax: 'Impuesto sobre las ventas (8.75%)',
+                total: 'Total',
+                mailingAsk: '¿Es un envío por correo? (postales, sobres, cartas que se enviarán por correo)',
+                mailingTax: 'Envío por correo: no gravable',
+                mailingYes: 'Envío por correo: Sí',
+                mailingNo: 'Envío por correo: No',
+                note: 'En la siguiente página, escriba este monto exacto para confirmar su compra.',
+                copy: 'Copiar monto',
+                copied: 'Copiado',
+                continue: 'Continuar al pago seguro',
+                cancel: 'Cancelar',
+                empty: 'Agregue artículos a su pedido antes de pagar.',
+                unavailable: 'El pago en línea no está disponible ahora. Escriba a orders@copyrightsb.com.'
+            }
+        };
+
+        let payConfirmReturnFocus = null;
+
+        function payLang() {
+            const esButton = document.getElementById('lang-es');
+            if (esButton && esButton.getAttribute('aria-pressed') === 'true') return 'es';
+            let stored = '';
+            try {
+                stored = sessionStorage.getItem('cr-lang') || '';
+            } catch (err) {
+                stored = '';
+            }
+            if (stored === 'es') return 'es';
+            const htmlLang = (document.documentElement.lang || '').toLowerCase();
+            return htmlLang.startsWith('es') ? 'es' : 'en';
+        }
+
+        function copyDeskPayAmount() {
+            if (!copyDeskQuote || !Number.isFinite(copyDeskQuote.totalCents)) return '';
+            return (copyDeskQuote.totalCents / 100).toFixed(2);
+        }
+
         function stripePayLink() {
             const link = window.COPYRIGHT_CONFIG && window.COPYRIGHT_CONFIG.STRIPE_PAY_LINK;
             if (!link) {
-                alert('Online payment is not available right now. Email orders@copyrightsb.com.');
+                alert(PAY_CONFIRM_COPY[payLang()].unavailable);
                 return;
             }
+            openPayConfirm(link);
+        }
+
+        function fillPayConfirm() {
+            const overlay = document.getElementById('payConfirmOverlay');
+            const copy = PAY_CONFIRM_COPY[payLang()];
+            const quote = copyDeskQuote;
+            const amount = (quote.totalCents / 100).toFixed(2);
+            const payable = quote.totalCents > 0;
+            overlay.dataset.amount = payable ? amount : '';
+            document.getElementById('payConfirmTitle').textContent = copy.title;
+            const lines = document.getElementById('payConfirmLines');
+            lines.hidden = !payable;
+            document.getElementById('payConfirmSubtotalLabel').textContent = copy.subtotal;
+            document.getElementById('payConfirmSubtotal').textContent = '$' + (quote.preTaxCents / 100).toFixed(2);
+            document.getElementById('payConfirmTaxLabel').textContent = quote.mailing ? copy.mailingTax : copy.tax;
+            document.getElementById('payConfirmTax').textContent = '$' + (quote.taxCents / 100).toFixed(2);
+            const mailingEl = document.getElementById('payConfirmMailing');
+            mailingEl.hidden = !payable;
+            mailingEl.textContent = quote.mailing ? copy.mailingYes : copy.mailingNo;
+            const totalLabel = document.getElementById('payConfirmTotalLabel');
+            totalLabel.hidden = !payable;
+            totalLabel.textContent = copy.total;
+            const amountEl = document.getElementById('payConfirmAmount');
+            amountEl.textContent = payable ? ('$' + amount) : '';
+            amountEl.hidden = !payable;
+            const noteEl = document.getElementById('payConfirmNote');
+            noteEl.textContent = copy.note;
+            noteEl.hidden = !payable;
+            const emptyEl = document.getElementById('payConfirmEmpty');
+            emptyEl.textContent = copy.empty;
+            emptyEl.hidden = payable;
+            const copyBtn = document.getElementById('payConfirmCopy');
+            copyBtn.textContent = copy.copy;
+            copyBtn.hidden = !payable;
+            const goBtn = document.getElementById('payConfirmContinue');
+            goBtn.textContent = copy.continue;
+            goBtn.hidden = !payable;
+            document.getElementById('payConfirmCancel').textContent = copy.cancel;
+        }
+
+        function openPayConfirm(link) {
+            const overlay = document.getElementById('payConfirmOverlay');
+            overlay.dataset.link = link;
+            fillPayConfirm();
+            document.getElementById('payConfirmStatus').textContent = '';
+            payConfirmReturnFocus = document.activeElement;
+            overlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+            const payable = copyDeskQuote.totalCents > 0;
+            (payable ? document.getElementById('payConfirmContinue') : document.getElementById('payConfirmCancel')).focus();
+        }
+
+        function closePayConfirm() {
+            const overlay = document.getElementById('payConfirmOverlay');
+            if (!overlay) return;
+            overlay.classList.remove('open');
+            document.body.style.overflow = '';
+            if (payConfirmReturnFocus && typeof payConfirmReturnFocus.focus === 'function') {
+                payConfirmReturnFocus.focus();
+            }
+        }
+
+        function fallbackCopyText(text) {
+            const input = document.createElement('textarea');
+            input.value = text;
+            input.setAttribute('readonly', '');
+            input.style.position = 'fixed';
+            input.style.left = '-9999px';
+            document.body.appendChild(input);
+            input.select();
+            let ok = false;
+            try {
+                ok = document.execCommand('copy');
+            } catch (err) {
+                ok = false;
+            }
+            input.remove();
+            return ok;
+        }
+
+        function copyPayAmount() {
+            const overlay = document.getElementById('payConfirmOverlay');
+            const amount = overlay && overlay.dataset.amount;
+            if (!amount) return;
+            const status = document.getElementById('payConfirmStatus');
+            const copied = PAY_CONFIRM_COPY[payLang()].copied;
+            const done = () => { status.textContent = copied; };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(amount).then(done).catch(() => {
+                    if (fallbackCopyText(amount)) done();
+                });
+                return;
+            }
+            if (fallbackCopyText(amount)) done();
+        }
+
+        function continueToStripe() {
+            const overlay = document.getElementById('payConfirmOverlay');
+            const link = overlay && overlay.dataset.link;
+            const amount = overlay && overlay.dataset.amount;
+            if (!link || !amount) return;
             window.location.assign(link);
         }
+
+        document.addEventListener('keydown', function (event) {
+            const overlay = document.getElementById('payConfirmOverlay');
+            if (event.key === 'Escape' && overlay && overlay.classList.contains('open')) {
+                closePayConfirm();
+            }
+        });
 
         function handleCheckout() {
             stripePayLink();
@@ -1980,26 +2354,18 @@
                 const services = activeSpecialty.map(s => s.charAt(0).toUpperCase() + s.slice(1)).join(', ');
                 const specs = `${currentPagesPerOriginal} x ${currentColor === 'color' ? 'Color' : 'B&W'}`;
                 const subject = encodeURIComponent(`!!! PRIORITY CUSTOM QUOTE: [Store Action Required] !!!`);
+                const mailingNote = PAY_CONFIRM_COPY[payLang()][document.getElementById('mailing-cert').checked ? 'mailingYes' : 'mailingNo'];
                 const body = encodeURIComponent(
                     `ACTION REQUIRED: This is a custom agency request from the website. Respond to client within 1 hour.\n\n` +
                     `Client Selection: ${services}\n` +
-                    `Base Job: ${specs}\n\n` +
+                    `Base Job: ${specs}\n` +
+                    `${mailingNote}\n\n` +
                     `Please reply to this email to provide your file and finalize your quote.`
                 );
                 const bcc = encodeURIComponent(`copyrightprintingsb@gmail.com`);
                 window.location.href = `mailto:orders@copyrightsb.com?subject=${subject}&body=${body}&bcc=${bcc}`;
             } else {
-                const mainCta = document.getElementById('main-cta');
-                if (mainCta) {
-                    mainCta.innerHTML = 'Redirecting to Secure Payment...';
-                    mainCta.style.cursor = 'wait';
-                    mainCta.style.opacity = '0.7';
-                    mainCta.disabled = true;
-                }
-
-                setTimeout(() => {
-                    stripePayLink();
-                }, 800);
+                stripePayLink();
             }
         }
 
@@ -2171,6 +2537,28 @@
         // Initialize
         calculateTotal(); // init
     </script>
+    <div id="payConfirmOverlay" role="dialog" aria-modal="true" aria-labelledby="payConfirmTitle"
+        onclick="if (event.target === this) closePayConfirm()">
+        <div class="pay-confirm-panel">
+            <h2 id="payConfirmTitle">Your total</h2>
+            <div id="payConfirmLines" class="pay-confirm-lines">
+                <div><span id="payConfirmSubtotalLabel">Subtotal</span><span id="payConfirmSubtotal">$0.00</span></div>
+                <div><span id="payConfirmTaxLabel">Sales tax (8.75%)</span><span id="payConfirmTax">$0.00</span></div>
+            </div>
+            <p id="payConfirmMailing" class="pay-confirm-mailing">Mailing: No</p>
+            <p id="payConfirmTotalLabel" class="pay-confirm-total-label">Total</p>
+            <p id="payConfirmAmount" class="pay-confirm-amount">$0.00</p>
+            <p id="payConfirmNote" class="pay-confirm-note">On the next page, type this exact amount to confirm your purchase.</p>
+            <p id="payConfirmEmpty" class="pay-confirm-empty" hidden>Add items to your order before paying.</p>
+            <div class="pay-confirm-actions">
+                <button type="button" id="payConfirmCopy" onclick="copyPayAmount()">Copy amount</button>
+                <button type="button" id="payConfirmContinue" onclick="continueToStripe()">Continue to secure payment</button>
+                <button type="button" id="payConfirmCancel" onclick="closePayConfirm()">Cancel</button>
+            </div>
+            <p id="payConfirmStatus" class="pay-confirm-status" aria-live="polite"></p>
+        </div>
+    </div>
+
     <!-- TRACKING MODAL OVERLAY -->
     <div id="trackingOverlay"
         style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); backdrop-filter: blur(8px); z-index: 9999; align-items: center; justify-content: center;">
