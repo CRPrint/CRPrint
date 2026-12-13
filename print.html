@@ -499,8 +499,7 @@
             accent-color: #0066FF;
         }
 
-        #tax-label,
-        #pretax-label {
+        #tax-label {
             min-width: 0;
             text-align: left;
         }
@@ -1144,10 +1143,6 @@
                     <span>4% Courtesy Fee:</span>
                     <span id="fee-price">$0.00</span>
                 </div>
-                <div style="display: flex; justify-content: space-between; gap: 0.75rem; font-size: 0.85rem; color: #E2E8F0;">
-                    <span id="pretax-label">Subtotal</span>
-                    <span id="pretax-price">$0.00</span>
-                </div>
                 <label class="mailing-cert">
                     <input type="checkbox" id="mailing-cert" onchange="calculateTotal()">
                     <span id="mailing-cert-label">Is this a mailing? (postcards, envelopes, letters being mailed)</span>
@@ -1606,7 +1601,7 @@
         let pickupTime = null;
         let isRushOrder = false;
         let currentPagesPerOriginal = 1;
-        let copyDeskQuote = { preTaxCents: 0, taxCents: 0, totalCents: 0, mailing: false };
+        let copyDeskQuote = { jobCents: 0, feeCents: 0, taxCents: 0, totalCents: 0, mailing: false };
 
         // RATE TABLE
         const rates = {
@@ -1897,21 +1892,18 @@
                 isMinApplied = true;
             }
 
-            // The 4% line is a courtesy fee, not sales tax. California tax is added once on this pre-tax subtotal.
+            // Sales tax is 8.75% of the job amount only. The 4% courtesy fee uses that same job amount and is not taxed.
             const jobCents = Math.round(subtotal * 100);
             const feeCents = Math.round(subtotal * 0.04 * 100);
-            const preTaxCents = jobCents + feeCents;
             const mailing = !!(document.getElementById('mailing-cert') && document.getElementById('mailing-cert').checked);
-            const taxCents = mailing ? 0 : Math.round(preTaxCents * 875 / 10000);
-            const totalCents = preTaxCents + taxCents;
-            copyDeskQuote = { preTaxCents, taxCents, totalCents, mailing };
+            const taxCents = mailing ? 0 : Math.round(jobCents * 875 / 10000);
+            const totalCents = jobCents + feeCents + taxCents;
+            copyDeskQuote = { jobCents, feeCents, taxCents, totalCents, mailing };
             const money = (cents) => '$' + (cents / 100).toFixed(2);
             const copy = PAY_CONFIRM_COPY[payLang()];
 
             const subtotalDisplay = document.getElementById('subtotal-price');
             const feeDisplay = document.getElementById('fee-price');
-            const preTaxLabel = document.getElementById('pretax-label');
-            const preTaxDisplay = document.getElementById('pretax-price');
             const taxLabel = document.getElementById('tax-label');
             const taxDisplay = document.getElementById('tax-price');
             const totalLabel = document.getElementById('total-label');
@@ -1920,8 +1912,6 @@
 
             if (subtotalDisplay) subtotalDisplay.textContent = money(jobCents);
             if (feeDisplay) feeDisplay.textContent = money(feeCents);
-            if (preTaxLabel) preTaxLabel.textContent = copy.subtotal;
-            if (preTaxDisplay) preTaxDisplay.textContent = money(preTaxCents);
             if (taxLabel) taxLabel.textContent = mailing ? copy.mailingTax : copy.tax;
             if (taxDisplay) taxDisplay.textContent = money(taxCents);
             if (totalLabel) totalLabel.textContent = copy.total;
@@ -2161,6 +2151,7 @@
             en: {
                 title: 'Your total',
                 subtotal: 'Subtotal',
+                fee: '4% Courtesy Fee',
                 tax: 'Sales tax (8.75%)',
                 total: 'Total',
                 mailingAsk: 'Is this a mailing? (postcards, envelopes, letters being mailed)',
@@ -2178,6 +2169,7 @@
             es: {
                 title: 'Su total',
                 subtotal: 'Subtotal',
+                fee: 'Cargo de cortesía (4%)',
                 tax: 'Impuesto sobre las ventas (8.75%)',
                 total: 'Total',
                 mailingAsk: '¿Es un envío por correo? (postales, sobres, cartas que se enviarán por correo)',
@@ -2235,7 +2227,9 @@
             const lines = document.getElementById('payConfirmLines');
             lines.hidden = !payable;
             document.getElementById('payConfirmSubtotalLabel').textContent = copy.subtotal;
-            document.getElementById('payConfirmSubtotal').textContent = '$' + (quote.preTaxCents / 100).toFixed(2);
+            document.getElementById('payConfirmSubtotal').textContent = '$' + (quote.jobCents / 100).toFixed(2);
+            document.getElementById('payConfirmFeeLabel').textContent = copy.fee;
+            document.getElementById('payConfirmFee').textContent = '$' + (quote.feeCents / 100).toFixed(2);
             document.getElementById('payConfirmTaxLabel').textContent = quote.mailing ? copy.mailingTax : copy.tax;
             document.getElementById('payConfirmTax').textContent = '$' + (quote.taxCents / 100).toFixed(2);
             const mailingEl = document.getElementById('payConfirmMailing');
@@ -2543,6 +2537,7 @@
             <h2 id="payConfirmTitle">Your total</h2>
             <div id="payConfirmLines" class="pay-confirm-lines">
                 <div><span id="payConfirmSubtotalLabel">Subtotal</span><span id="payConfirmSubtotal">$0.00</span></div>
+                <div><span id="payConfirmFeeLabel">4% Courtesy Fee</span><span id="payConfirmFee">$0.00</span></div>
                 <div><span id="payConfirmTaxLabel">Sales tax (8.75%)</span><span id="payConfirmTax">$0.00</span></div>
             </div>
             <p id="payConfirmMailing" class="pay-confirm-mailing">Mailing: No</p>
