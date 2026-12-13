@@ -25,20 +25,20 @@ function cards(overrides = {}) {
   };
 }
 
-test('500 business cards: in-store 49.53, online 51.02, shipping 10.00 charged as 11.50', () => {
+test('500 business cards: in-store 49.53, online 51.02, shipping 10.00 charged as 11.20', () => {
   const priced = priceDetails(cards());
   assert.equal(priced.ok, true);
   assert.equal(priced.inStore, 49.53);
   assert.equal(priced.onlineProduct, 51.02);
   assert.equal(priced.shipTableCents, 1000);
-  assert.equal(priced.shipping, 11.5);
-  assert.equal(priced.total, 62.52);
+  assert.equal(priced.shipping, 11.2);
+  assert.equal(priced.total, 62.22);
   assert.equal(priced.quoteRequired, false);
 
   const payload = customerPricePayload(cards());
   assert.equal(payload.body.lines[0].amount, 51.02);
-  assert.equal(payload.body.shipping.amount, 11.5);
-  assert.equal(payload.body.total, 62.52);
+  assert.equal(payload.body.shipping.amount, 11.2);
+  assert.equal(payload.body.total, 62.22);
   assert.equal(payload.body.payNow, true);
   const json = JSON.stringify(payload.body);
   assert.equal(json.includes('49.53'), false);
@@ -54,8 +54,8 @@ test('coating and card sides do not change the 500-card selling price', () => {
 test('online factor applies to the product and not to shipping', () => {
   const priced = priceDetails(cards({ shipSpeed: '3-day' }));
   assert.equal(priced.onlineProduct, 51.02);
-  assert.equal(priced.shipping, 21.46);
-  assert.notEqual(priced.shipping, 21.85);
+  assert.equal(priced.shipping, 20.9);
+  assert.notEqual(priced.shipping, 21.53);
 });
 
 test('pickup is free and design fees are the advertised amounts', () => {
@@ -68,7 +68,7 @@ test('pickup is free and design fees are the advertised amounts', () => {
 
   const reformat = priceDetails(cards({ reformat: true }));
   assert.equal(reformat.reformatCents, 2500);
-  assert.equal(reformat.total, 87.52);
+  assert.equal(reformat.total, 87.22);
 
   const medium = customerPricePayload(cards({ artwork: 'medium', fulfillment: 'pickup' }));
   assert.equal(medium.body.lines[1].amount, 65);
@@ -98,7 +98,7 @@ test('10,000-card sides use different prices and the 5,000 shipping row', () => 
   const both = priceDetails(cards({ qty: 10000, cardSides: '4/4' }));
   assert.equal(front.onlineProduct, 177.86);
   assert.notEqual(front.onlineProduct, both.onlineProduct);
-  assert.equal(front.shipping, 11.5);
+  assert.equal(front.shipping, 11.2);
   assert.equal(front.shipTableCents, 1000);
 });
 
@@ -116,7 +116,7 @@ test('large-format selling prices follow per-piece totals plus one setup', () =>
   });
   assert.equal(banner.inStore, 388);
   assert.equal(banner.onlineProduct, 399.64);
-  assert.equal(banner.shipping, 18.48);
+  assert.equal(banner.shipping, 18);
 
   const sign = priceDetails({
     productId: 'signs-corrugated',
@@ -203,9 +203,9 @@ test('POST /api/price returns the selling total only', async () => {
   await handler(req, res);
   const body = JSON.parse(payload);
   assert.equal(res.statusCode, 200);
-  assert.equal(body.total, 62.52);
+  assert.equal(body.total, 62.22);
   assert.equal(body.lines[0].amount, 51.02);
-  assert.equal(body.shipping.amount, 11.5);
+  assert.equal(body.shipping.amount, 11.2);
   assert.equal(JSON.stringify(body).includes('49.53'), false);
   assert.equal(Object.hasOwn(body, 'inStore'), false);
 });

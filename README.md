@@ -21,12 +21,12 @@ Selling rules the server applies:
 
 - In-store price = (product amount + $15) / 0.6, rounded to the cent.
 - Online price = in-store price × 1.03, included in the price shown. There is no separate card fee.
-- Shipping charge = table shipping amount × 1.15. Local pickup in Goleta is $0.
+- Shipping charge = table shipping amount × 1.12. That charge is not also multiplied by 1.03. Local pickup in Goleta is $0.
 - Simple design is $45, medium design is $65, and file reformat is $25. Those amounts are added as shown. Complex design is $85/hour and is a quote, not an online payment.
 - Custom sizes are a quote. Staff price them and send a payment link later.
 - Sales tax is not hardcoded. Checkout turns on Stripe Tax (`automatic_tax`). The price on the page is before sales tax.
 
-Worked example checked by `npm test`: 500 business cards are $49.53 in store and $51.02 online. A $10.00 shipping amount is charged as $11.50.
+Worked example checked by `npm test`: 500 business cards are $49.53 in store and $51.02 online. A $10.00 shipping amount is charged as $11.20, so the total before tax is $62.22.
 
 ### Deploy the functions on Vercel
 

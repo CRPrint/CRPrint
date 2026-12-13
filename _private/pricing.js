@@ -14,7 +14,7 @@ const catalog = JSON.parse(
 const SETUP_CENTS = 1500;
 const DIVISOR = 0.6;
 const ONLINE_FACTOR = 1.03;
-const SHIP_FACTOR = 1.15;
+const SHIP_FACTOR = 1.12;
 const BANNER_BASE_SQFT = 8;
 const SIGN_BASE_SQFT = 1.5;
 
