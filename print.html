@@ -1135,13 +1135,9 @@
         <div class="checkout-hub">
             <div class="live-total"
                 style="display: flex; flex-direction: column; gap: 0.5rem; padding: 1.5rem; background: #1a1a1a; border-radius: 12px; margin-bottom: 1.5rem;">
-                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; color: #94A3B8;">
-                    <span>Job Subtotal:</span>
+                <div style="display: flex; justify-content: space-between; gap: 0.75rem; font-size: 0.85rem; color: #E2E8F0;">
+                    <span id="subtotal-label">Subtotal</span>
                     <span id="subtotal-price">$0.00</span>
-                </div>
-                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; color: #94A3B8;">
-                    <span>4% Courtesy Fee:</span>
-                    <span id="fee-price">$0.00</span>
                 </div>
                 <label class="mailing-cert">
                     <input type="checkbox" id="mailing-cert" onchange="calculateTotal()">
@@ -1150,6 +1146,10 @@
                 <div style="display: flex; justify-content: space-between; gap: 0.75rem; font-size: 0.85rem; color: #94A3B8;">
                     <span id="tax-label">Sales tax (8.75%)</span>
                     <span id="tax-price" style="flex-shrink: 0;">$0.00</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; gap: 0.75rem; font-size: 0.85rem; color: #94A3B8;">
+                    <span id="fee-label">4% Courtesy Fee</span>
+                    <span id="fee-price" style="flex-shrink: 0;">$0.00</span>
                 </div>
                 <div
                     style="display: flex; flex-direction: column; align-items: flex-end; border-top: 1px solid #334155; padding-top: 1rem; margin-top: 0.5rem;">
@@ -1892,17 +1892,19 @@
                 isMinApplied = true;
             }
 
-            // Sales tax is 8.75% of the job amount only. The 4% courtesy fee uses that same job amount and is not taxed.
+            // Tax is 8.75% of the job. The 4% fee is 4% of the job plus that tax. Each line is rounded to the cent.
             const jobCents = Math.round(subtotal * 100);
-            const feeCents = Math.round(subtotal * 0.04 * 100);
             const mailing = !!(document.getElementById('mailing-cert') && document.getElementById('mailing-cert').checked);
             const taxCents = mailing ? 0 : Math.round(jobCents * 875 / 10000);
-            const totalCents = jobCents + feeCents + taxCents;
+            const feeCents = Math.round((jobCents + taxCents) * 4 / 100);
+            const totalCents = jobCents + taxCents + feeCents;
             copyDeskQuote = { jobCents, feeCents, taxCents, totalCents, mailing };
             const money = (cents) => '$' + (cents / 100).toFixed(2);
             const copy = PAY_CONFIRM_COPY[payLang()];
 
+            const subtotalLabel = document.getElementById('subtotal-label');
             const subtotalDisplay = document.getElementById('subtotal-price');
+            const feeLabel = document.getElementById('fee-label');
             const feeDisplay = document.getElementById('fee-price');
             const taxLabel = document.getElementById('tax-label');
             const taxDisplay = document.getElementById('tax-price');
@@ -1910,7 +1912,9 @@
             const totalDisplay = document.getElementById('total-price');
             const mailingLabel = document.getElementById('mailing-cert-label');
 
+            if (subtotalLabel) subtotalLabel.textContent = copy.subtotal;
             if (subtotalDisplay) subtotalDisplay.textContent = money(jobCents);
+            if (feeLabel) feeLabel.textContent = copy.fee;
             if (feeDisplay) feeDisplay.textContent = money(feeCents);
             if (taxLabel) taxLabel.textContent = mailing ? copy.mailingTax : copy.tax;
             if (taxDisplay) taxDisplay.textContent = money(taxCents);
@@ -2537,8 +2541,8 @@
             <h2 id="payConfirmTitle">Your total</h2>
             <div id="payConfirmLines" class="pay-confirm-lines">
                 <div><span id="payConfirmSubtotalLabel">Subtotal</span><span id="payConfirmSubtotal">$0.00</span></div>
-                <div><span id="payConfirmFeeLabel">4% Courtesy Fee</span><span id="payConfirmFee">$0.00</span></div>
                 <div><span id="payConfirmTaxLabel">Sales tax (8.75%)</span><span id="payConfirmTax">$0.00</span></div>
+                <div><span id="payConfirmFeeLabel">4% Courtesy Fee</span><span id="payConfirmFee">$0.00</span></div>
             </div>
             <p id="payConfirmMailing" class="pay-confirm-mailing">Mailing: No</p>
             <p id="payConfirmTotalLabel" class="pay-confirm-total-label">Total</p>
