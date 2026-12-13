@@ -1,0 +1,14 @@
+{
+  "name": "copyright-printing",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test _private/pricing.test.js"
+  },
+  "dependencies": {
+    "stripe": "23.2.0"
+  }
+}
