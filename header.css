@@ -1,0 +1,161 @@
+/* Shared site header. One rule set for the bar under the hero:
+   logo, page links, and the shop phone. */
+
+nav.site-header {
+    background: #ffffff;
+    border-bottom: 1px solid #eeeeee;
+    height: 60px;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    padding: 0 40px;
+    position: relative;
+    z-index: 30;
+    flex-shrink: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+nav.site-header .nav-container {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+nav.site-header .site-header-logo {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    color: #121212;
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+nav.site-header .site-header-logo-accent {
+    color: #0062FF;
+}
+
+nav.site-header .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 0;
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+nav.site-header .nav-links a {
+    color: #121212;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+    text-decoration: none;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+nav.site-header .nav-links a:hover,
+nav.site-header .site-header-phone:hover,
+nav.site-header .site-header-logo:hover {
+    color: #003DA7;
+}
+
+nav.site-header .site-header-phone {
+    margin-left: auto;
+    flex-shrink: 0;
+    color: #121212;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+nav.site-header .hamburger {
+    display: none;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+nav.site-header .hamburger div {
+    width: 20px;
+    height: 2px;
+    background: #121212;
+    border-radius: 1px;
+    transition: transform 0.2s ease;
+}
+
+nav.site-header .hamburger.open div:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+nav.site-header .hamburger.open div:nth-child(2) {
+    opacity: 0;
+}
+
+nav.site-header .hamburger.open div:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+@media (max-width: 1180px) {
+    nav.site-header {
+        padding: 0 16px;
+        height: 56px;
+        min-height: 56px;
+    }
+
+    nav.site-header .hamburger {
+        display: flex;
+    }
+
+    nav.site-header .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        margin: 0;
+        padding: 6px 0 10px;
+        background: #ffffff;
+        border-bottom: 1px solid #eeeeee;
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+        z-index: 31;
+    }
+
+    nav.site-header .nav-links.active {
+        display: flex;
+    }
+
+    nav.site-header .nav-links a {
+        padding: 12px 16px;
+    }
+}
+
+@media (max-width: 420px) {
+    nav.site-header .site-header-logo {
+        font-size: 0.78rem;
+    }
+
+    nav.site-header .site-header-phone {
+        font-size: 0.72rem;
+        letter-spacing: 0;
+    }
+}
