@@ -11,6 +11,8 @@ document.addEventListener('DOMContentLoaded', function () {
     // Create Hamburger Menu Icon
     const hamburger = document.createElement('div');
     hamburger.className = 'hamburger';
+    hamburger.setAttribute('role', 'button');
+    hamburger.setAttribute('aria-label', 'Menu');
     hamburger.innerHTML = '<div></div><div></div><div></div>';
     navContainer.appendChild(hamburger);
 
